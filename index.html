@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- 版本号：每次部署必须 +1（与文末 APP_VER 常量保持一致），供旧页面检测更新用 -->
-<meta name="app-ver" content="20261124-1931">
+<meta name="app-ver" content="20261207-1906">
 <title>谭成义减脂规划期</title>
 <!-- ===== PWA / iOS 主屏幕安装 ===== -->
 <meta name="theme-color" content="#87CEEB">
@@ -263,6 +263,79 @@
   .nutri-cell .nl{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .nutri-cell .nv{display:block;font-size:12.5px;color:var(--ink);font-weight:600;margin-top:1px;}
   .nutri-cell .nv.dim{color:var(--hint);font-weight:400;}
+  /* 三餐合并自定义菜单（2026-12-01）：每餐独立编辑/确定取消/单餐刷新/存档 */
+  .meal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;}
+  .meal-head .mh-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .meal-head h4{margin:0;}
+  .meal-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+  .meal-btn{font-size:11px;padding:4px 9px;border:1px solid var(--line2);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;}
+  .meal-btn:hover{border-color:var(--carb);color:var(--carb);}
+  .meal-btn.primary{background:#E6F1FB;border-color:var(--carb);color:var(--carb);font-weight:600;}
+  .meal-btn.danger{color:#993C1D;}
+  .meal-edit-box{margin:8px 0;}
+  .meal-edit-box input[type=text]{width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;box-sizing:border-box;outline:none;background:#fff;color:var(--ink);}
+  .meal-edit-box input[type=text]:focus{border-color:var(--carb);}
+  .meal-edit-hint{font-size:11px;color:var(--hint);margin-top:4px;line-height:1.5;}
+  .meal-save-bar{display:flex;gap:8px;margin-top:10px;}
+  .meal-save-bar .meal-btn{flex:1;text-align:center;padding:7px 0;font-size:12px;}
+  .meal-reset-row{margin-top:10px;}
+  .meal-reset-row .meal-btn{font-size:11px;padding:5px 10px;color:#8a6d1e;background:#FFF7E6;border-color:#F0DBA8;}
+  .meal-reset-row .meal-btn:hover{border-color:#b8860b;color:#7a5a12;}
+  .day-arch{margin-bottom:14px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--info-fill,#EAF0F6);}
+  .arch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .arch-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink);}
+  .arch-status .dot{width:8px;height:8px;border-radius:50%;background:#888780;flex-shrink:0;}
+  .arch-status.saved .dot{background:#0F6E56;}
+  .arch-status .nm{color:#0F6E56;}
+  .arch-exit{font-size:11px;padding:4px 10px;border:1px solid var(--line2);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;}
+  .arch-exit:hover{border-color:#993C1D;color:#993C1D;}
+  .arch-save-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px dashed var(--line2);}
+  .arch-save-row input[type=text]{font-size:12px;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);outline:none;flex:1;min-width:150px;}
+  .arch-save-row input[type=text]:focus{border-color:var(--carb);}
+  .arch-save-btn{font-size:12px;padding:7px 14px;border:1px solid var(--carb);border-radius:8px;background:#E6F1FB;color:var(--carb);font-weight:600;cursor:pointer;white-space:nowrap;}
+  .arch-save-btn:hover{background:#d3e7fb;}
+  .arch-list{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+  .arch-list-label{font-size:11px;color:var(--muted);margin-right:2px;}
+  .arch-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 6px 5px 11px;border-radius:16px;background:#fff;border:1px solid var(--line2);color:var(--ink);}
+  .arch-chip.active{background:#E6F1FB;border-color:var(--carb);color:var(--carb);font-weight:600;}
+  .arch-chip .nm{cursor:pointer;}
+  .arch-chip .x{cursor:pointer;border:none;background:transparent;color:var(--hint);font-size:14px;line-height:1;padding:0 3px;}
+  .arch-chip .x:hover{color:#993C1D;}
+  .arch-empty{font-size:11px;color:var(--hint);}
+  .cfood-note{font-size:11px;color:var(--muted);line-height:1.6;background:var(--info-fill,#EAF0F6);border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+  .cfood-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}
+  .cfood-form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px;}
+  .cfood-form input{font-size:12px;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:#fff;color:var(--ink);outline:none;}
+  .cfood-form input:focus{border-color:var(--carb);}
+  .cfood-form #cfName{width:150px;} .cfood-form input[type=number]{width:72px;}
+  .cfood-add{font-size:12px;padding:7px 13px;border:1px solid var(--carb);border-radius:7px;background:#E6F1FB;color:var(--carb);font-weight:600;cursor:pointer;}
+  .cfood-add:hover{background:#d3e7fb;}
+  .cfood-table-wrap{margin-top:12px;overflow-x:auto;}
+  .cfood-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+  .cfood-table th,.cfood-table td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .cfood-table th{color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line2);}
+  .cfood-table th:first-child,.cfood-table td:first-child{text-align:left;}
+  .cfood-table td.cf-name{font-weight:600;color:var(--ink);}
+  .cfood-table .cf-del{cursor:pointer;border:none;background:transparent;color:var(--hint);font-size:13px;line-height:1;padding:2px 4px;}
+  .cfood-table .cf-del:hover{color:#993C1D;}
+  .cfood-empty{font-size:11px;color:var(--hint);padding:8px 0;}
+  #mealToast{position:fixed;top:16px;left:50%;transform:translate(-50%,-12px);background:#2C2C2A;color:#fff;font-size:12.5px;padding:10px 16px;border-radius:9px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+  #mealToast.show{opacity:1;transform:translate(-50%,0);}
+  #mealLeaveConfirm{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;}
+  #mealLeaveConfirm.show{display:flex;}
+  .mlc-mask{position:absolute;inset:0;background:rgba(0,0,0,.42);}
+  .mlc-card{position:relative;width:min(360px,100%);background:var(--color-background-primary,#fff);border-radius:14px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);}
+  .mlc-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .mlc-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+  .mlc-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .mlc-btn{flex:1;min-width:88px;font-size:12.5px;padding:9px 6px;border:1px solid var(--line2);border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;}
+  .mlc-btn:hover{border-color:var(--carb);color:var(--carb);}
+  .mlc-btn.primary{background:#E6F1FB;border-color:var(--carb);color:var(--carb);font-weight:600;}
+  .mlc-btn.danger{color:#993C1D;}
+  .meal-dirty{font-size:10px;color:#b8860b;background:#FFF7E6;border-radius:5px;padding:1px 5px;margin-left:4px;}
+  .meal-target{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.12);font-size:11px;color:var(--muted);line-height:1.9;}
+  .meal-target>span{display:block;}
+  .meal-target .meal-macro{margin-top:2px;padding-top:0;border-top:none;}
   .suggest{background:#FFF7ED;border:1px solid #F5D9B8;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#8a5a1e;margin-top:14px;line-height:1.7;}
   .suggest b{color:#a8510f;}
   .suggest ul{margin:6px 0 0;padding-left:20px;}
@@ -432,42 +505,13 @@
     </div>
   </div>
 
-  <!-- 2. 自定义一餐菜单（默认常显，不折叠） -->
-  <div class="card io-card">
-    <div class="sec-title">自定义一餐菜单 <small>输入食材名称，系统推荐这一餐该吃多少克</small></div>
-    <div id="customWrap">
-    <div class="custom-input">
-      <div class="field">
-        <label>选择餐次 <span style="color:var(--hint)">（决定该餐目标量）</span></label>
-        <div class="meal-sel" id="customMealSel">
-          <button class="msbtn active" data-meal="bf" data-ratio="0.25">早餐 25%</button>
-          <button class="msbtn" data-meal="ln" data-ratio="0.40">午餐 40%</button>
-          <button class="msbtn" data-meal="dn" data-ratio="0.35">晚餐 35%</button>
-        </div>
-      </div>
-    </div>
-    <div class="field" style="margin-bottom:6px;">
-      <label>输入食材 <span style="color:var(--hint)">（用逗号/空格/顿号分隔多个食材，如：鸡胸肉, 米饭, 西兰花，克数由系统推荐）</span></label>
-      <input id="customFoods" type="text" placeholder="例如：鸡胸肉, 米饭(熟), 西兰花, 杏仁">
-    </div>
-    <div id="customHist" class="custom-hist"></div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-      <button class="btn" onclick="calcCustom()">计算这一餐</button>
-      <button class="reset-btn" onclick="resetCustom()">↺ 重置</button>
-    </div>
-    <div class="custom-hint" id="customHint" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
-    <div class="salt-tip">🧂 每日盐摄入建议控制在 <b>6–8 克</b>（约一啤酒瓶盖量），减脂期更应少盐，有助于控制血压与水肿。</div>
-    <div class="custom-out" id="customOut"></div>
-    </div>
-  </div>
-
-  <!-- 3. 三餐搭配推荐 -->
+  <!-- 2. 三餐搭配 -->
   <div class="card ro-card">
-    <div class="sec-title">三餐搭配推荐 <small>随目标动态调整份量</small>
-      <button id="refreshBtn" onclick="refreshMeals()" style="font-size:13px;padding:6px 16px;">🔄 刷新推荐</button>
+    <div class="sec-title">三餐搭配 <small>随目标动态调整份量</small>
       <button id="toggleMealsBtn" class="fold-btn" onclick="toggleSection('mealsWrap','toggleMealsBtn')">▶ 展开</button>
     </div>
     <div id="mealsWrap" class="collapse-wrap collapsed">
+    <div class="day-arch" id="dayArch"></div>
     <div class="meals" id="meals"></div>
     <div class="day-sum" id="daySum"></div>
     <div class="salt-tip">🧂 每日盐摄入建议控制在 <b>6–8 克</b>（约一啤酒瓶盖量），减脂期更应少盐，有助于控制血压与水肿。</div>
@@ -480,6 +524,22 @@
       ⑤ <b>脂肪来源分散</b>——坚果/深海鱼/蛋类提供优质脂肪与微量元素，避免单餐脂肪过高影响消化。
     </div>
     </div>
+  </div>
+
+  <!-- 3. 我的食材库（独立卡，常展开） -->
+  <div class="card io-card">
+    <div class="sec-title">我的食材库 <small>自定义食材 · 可在三餐编辑中输入名字使用</small></div>
+    <div class="cfood-note">按每 100g 填写，优先照包装营养成分表抄。<b style="color:#c0392b">蛋白/脂肪/碳水必填</b>（没有就填 0）；<b>能量</b>留空则按 4/4/9 自动算（填了以你填的为准）；膳食纤维可选。自定义食材<b>不会</b>进入自动推荐，仅在你编辑三餐输入名字时参与计算。</div>
+    <div class="cfood-form">
+      <label>食材名称<input type="text" id="cfName" placeholder="如：我的蛋白粉" maxlength="20"></label>
+      <label>能量 kcal <small style="font-weight:400">（可空）</small><input type="number" id="cfK" min="0" max="1000" step="1" placeholder="自动算"></label>
+      <label>蛋白质 g <b style="color:#c0392b">*</b><input type="number" id="cfP" min="0" max="100" step="0.1" placeholder="必填,没有填0"></label>
+      <label>脂肪 g <b style="color:#c0392b">*</b><input type="number" id="cfF" min="0" max="100" step="0.1" placeholder="必填,没有填0"></label>
+      <label>碳水 g <b style="color:#c0392b">*</b><input type="number" id="cfC" min="0" max="100" step="0.1" placeholder="必填,没有填0"></label>
+      <label>膳食纤维 g <small style="font-weight:400">（可空）</small><input type="number" id="cfFib" min="0" max="100" step="0.1" placeholder="0"></label>
+      <button class="cfood-add" onclick="addCustomFood()">添加食材</button>
+    </div>
+    <div class="cfood-table-wrap" id="cfoodTableWrap"></div>
   </div>
 
   <!-- 4. 食物参考表（默认隐藏） -->
@@ -754,10 +814,13 @@ function showUserForm(){
   updateCancelBtn();
   const canCancel=canCancelProfile();
   if(canCancel){
+    // 修复(2026-12-07)：刷新页面后表单里的值只是 HTML 默认值(空/175/25)，
+    //   取消时应还原「当前登录档案」的真实字段，而不是这些残留默认值。
+    const _prof=loadProfiles()[curProfileKey()]||null;
     _formSnapshot={
-      name:(document.getElementById('pName')||{}).value||'',
-      height:(document.getElementById('pHeight')||{}).value||'',
-      age:(document.getElementById('pAge')||{}).value||'',
+      name:(_prof&&_prof.name)||(document.getElementById('pName')||{}).value||'',
+      height:(_prof&&_prof.height)||(document.getElementById('pHeight')||{}).value||'',
+      age:(_prof&&_prof.age)||(document.getElementById('pAge')||{}).value||'',
       sex:curSex, coefKey:(curCoef&&curCoef.key)||'a3'
     };
   }else{ _formSnapshot=null; }
@@ -886,13 +949,17 @@ document.addEventListener('click',e=>{
 
 /* ---------- TDEE 计算（BMR 分性别：男+5 / 女-161） ---------- */
 function calcBmr(w,h,age,sex){ return 10*w + 6.25*h - 5*age + (sex==='female'? -161 : 5); }
-function updateTdee(){
+function updateTdee(actualIntake){
   const w=parseFloat(document.getElementById('weight').value)||0;
   const h=parseFloat(document.getElementById('pHeight').value)||0;
   const age=parseInt(document.getElementById('pAge').value)||0;
   const bmr=calcBmr(w,h,age,curSex);
   const tdee=bmr*curCoef.tdee;
-  const intake=Math.round((w*curCoef.carb*4)+(w*curCoef.prot*4)+(w*curCoef.fat*9));
+  // 需求变更(2026-12-01)：摄入改为三餐实际合计（改三餐克数缺口实时变）；
+  //   无参数时回退到目标宏量热量（兼容其它调用点/自检）。
+  const intake=(typeof actualIntake==='number' && isFinite(actualIntake))
+    ? Math.round(actualIntake)
+    : Math.round((w*curCoef.carb*4)+(w*curCoef.prot*4)+(w*curCoef.fat*9));
   const gap=Math.round(intake-tdee);
   const bmrEl=document.getElementById('tBmr'), tdeeEl=document.getElementById('tTdee');
   const gapEl=document.getElementById('tGap'), gapLbl=document.getElementById('tGapLbl'), note=document.getElementById('tdeeNote');
@@ -941,7 +1008,9 @@ let currentPick = {};
 const R = x => Math.round(x);
 const randOf = arr => arr[Math.floor(Math.random()*arr.length)];
 const pickFresh = (pool, prev) => (pool.length<=1 ? pool[0] : (()=>{let n;do{n=randOf(pool);}while(n===prev);return n;})());
-const foodName = f => Object.keys(byName).find(k=>byName[k]===f);
+// 显示名：所有食物(含用户自定义)都有 n 字段，直接用；byName 反查作兜底。
+// 旧版只反查 byName，导致自定义食材(不在 byName)显示 undefined。
+const foodName = f => (f && f.n) ? f.n : Object.keys(byName).find(k=>byName[k]===f);
 
 /* 初始化/刷新每餐食物选择（早餐只随机主食+水果；午晚餐随机主食+蔬菜，蛋白/脂肪由求解决定） */
 function buildPicks(){
@@ -952,7 +1021,9 @@ function buildPicks(){
     if(mk==="bf"){
       currentPick[mk] = { staple: pickFresh(m.staple.pool, prev.staple), fixed: pickFresh(m.fixed.pool, prev.fixed) };
     }else{
-      currentPick[mk] = { staple: pickFresh(m.staple.pool, prev.staple), fixed: pickFresh(m.fixed.pool, prev.fixed) };
+      // 午晚餐也固定 prot/fat：刷新本餐/重算时搭配不漂移（需求变更 2026-12-04）
+      currentPick[mk] = { staple: pickFresh(m.staple.pool, prev.staple), fixed: pickFresh(m.fixed.pool, prev.fixed),
+        pn: pickFresh(m.prot.pool, prev.pn), fn: pickFresh(m.fat.pool, prev.fn) };
     }
   });
 }
@@ -981,17 +1052,21 @@ function solve3x3(M, b){
    遍历 prot×脂肪×主食 组合筛选全正克数解，随机选一个 → 刷新有变化。
    targetCarb/targetProt/targetFat 为该餐三大宏量的绝对目标(克)。
    返回 {stapleName, pn, fn, gStaple, gProt, gFat, ok} */
-function pickCombo(staple0, fixedName, protPool, fatPool, staplePool, T, targetCarb, targetProt, targetFat, fixedGrams){
+function pickCombo(staple0, fixedName, protPool, fatPool, staplePool, T, targetCarb, targetProt, targetFat, fixedGrams, fixedPick){
   const fx = byName[fixedName];
   const ff = fixedGrams/100;
   const bCarb = targetCarb - fx.carb*ff;
   const bProt = targetProt - fx.p*ff;
   const bFat  = targetFat - fx.f*ff;
+  // 需求变更(2026-12-04)：固定搭配时只试指定的 prot/fat 对(刷新本餐只影响本餐)；
+  //   未传 fixedPick 时保持原随机遍历(自检/默认行为不变，零回归)。
+  const protList = (fixedPick && fixedPick.pn) ? [fixedPick.pn] : protPool;
+  const fatList  = (fixedPick && fixedPick.fn) ? [fixedPick.fn] : fatPool;
   // 3×3 联立：行=宏量(carb/prot/fat)，列=主食/蛋白菜/脂肪菜，M·g=b
   function trySolve(st){
     const sn = foodName(st); const valid=[];
-    for(const pn of protPool){const prot=byName[pn];
-      for(const fn of fatPool){const fat=byName[fn];
+    for(const pn of protList){const prot=byName[pn];
+      for(const fn of fatList){const fat=byName[fn];
         const M=[[st.carb/100,prot.carb/100,fat.carb/100],[st.p/100,prot.p/100,fat.p/100],[st.f/100,prot.f/100,fat.f/100]];
         const g=solve3x3(M,[bCarb,bProt,bFat]);
         if(!g) continue;
@@ -1043,8 +1118,8 @@ function recalc(){
   document.getElementById('coefCarb').textContent = curCoef.carb;
   document.getElementById('coefProt').textContent = curCoef.prot;
   document.getElementById('coefFat').textContent  = curCoef.fat;
-  updateTdee();
-  renderMeals(T);
+  const actualKcal = renderMeals(T);   // 先算三餐实际合计
+  updateTdee(actualKcal);              // 缺口用实际摄入（改三餐实时变）
 }
 
 /* 刷新推荐：仅更换食物搭配，预算(营养值)不变 */
@@ -1052,16 +1127,246 @@ function refreshMeals(){
   buildPicks();
   const w = parseFloat(document.getElementById('weight').value) || 0;
   const T = {carb:w*curCoef.carb, prot:w*curCoef.prot, fat:w*curCoef.fat};
-  renderMeals(T);
-  const btn = document.getElementById('refreshBtn');
-  const old = btn.textContent;
-  btn.textContent = '已更换 ✓';
-  setTimeout(()=>{ btn.textContent = old; }, 1200);
+  updateTdee(renderMeals(T));   // 同步缺口；原 refreshBtn 已移除，不再访问
+}
+
+/* ===== 三餐编辑态（2026-12-01 合并自定义菜单）：
+   mealEdit[mk] = {foods:[名称...], locks:{index:克数}, dirty:bool}
+   ——每餐独立，互不影响；未编辑(foods为空)时走原系统推荐 pickCombo。
+   ===== 三餐存档：mealArch_v1 = [{name, edits:{bf:/ln:/dn:}}] ===== */
+const MEAL_EDIT_KEY='mealEdit_v1', MEAL_ARCH_KEY='mealArch_v1', MEAL_VIEW_KEY='mealView_v1';
+let mealEdit = {};
+let mealView = {};   // 每餐视图态：fold(简要)/open(展开只读+微量)/edit(编辑输入框)
+function loadMealEdit(){
+  try{ const o=JSON.parse(localStorage.getItem(MEAL_EDIT_KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; }
+}
+function saveMealEdit(){ try{ localStorage.setItem(MEAL_EDIT_KEY,JSON.stringify(mealEdit)); }catch(e){} }
+function loadMealView(){
+  try{ const o=JSON.parse(localStorage.getItem(MEAL_VIEW_KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; }
+}
+function saveMealView(){ try{ localStorage.setItem(MEAL_VIEW_KEY,JSON.stringify(mealView)); }catch(e){} }
+function loadMealArch(){
+  try{ const o=JSON.parse(localStorage.getItem(MEAL_ARCH_KEY)||'[]'); return Array.isArray(o)?o:[]; }catch(e){ return []; }
+}
+function saveMealArch(a){ try{ localStorage.setItem(MEAL_ARCH_KEY,JSON.stringify(a)); }catch(e){} }
+
+// 某餐默认食材名列表（取自系统推荐池），供进入编辑时预填
+function defaultMealFoods(mk){
+  const m=mealSlots[mk];
+  if(mk==='bf') return [m.staple.pool[0], m.egg.name, m.milk.name, m.fixed.pool[0]];
+  const p=currentPick[mk]||{};
+  return [p.staple||m.staple.pool[0], m.prot.pool[0], m.fat.pool[0], p.fixed||m.fixed.pool[0]];
+}
+// 该餐目标（独立餐次比例，早25/午40/晚35）
+function mealTarget(T,mk){
+  const r=mealSlots[mk].ratio;
+  return {carb:T.carb*r, prot:T.prot*r, fat:T.fat*r};
+}
+
+// 是否有未保存的编辑改动（dirty=true）
+function mealHasUnsaved(mk){ return !!(mealEdit[mk] && mealEdit[mk].dirty); }
+// 轻提示（右上角一闪而过的条，不打断操作）
+function mealToast(msg){
+  let t=document.getElementById('mealToast');
+  if(!t){ t=document.createElement('div'); t.id='mealToast'; document.body.appendChild(t); }
+  t.textContent=msg; t.className='show';
+  clearTimeout(t._timer); t._timer=setTimeout(()=>{ t.className=''; },2200);
+}
+// 页面内确认框（不依赖浏览器原生 confirm——预览面板等沙箱会拦截原生弹窗）
+let _mealConfirmMk='';
+function showMealLeaveConfirm(mk){
+  _mealConfirmMk=mk;
+  let box=document.getElementById('mealLeaveConfirm');
+  if(!box){ box=document.createElement('div'); box.id='mealLeaveConfirm'; document.body.appendChild(box); }
+  box.innerHTML=`<div class="mlc-mask" onclick="hideMealLeaveConfirm()"></div>`+
+    `<div class="mlc-card"><div class="mlc-title">这一餐有未保存的修改</div>`+
+    `<div class="mlc-desc">收起前请选择如何处理，避免改动丢失。</div>`+
+    `<div class="mlc-btns">`+
+      `<button class="mlc-btn" onclick="hideMealLeaveConfirm()">继续编辑</button>`+
+      `<button class="mlc-btn danger" onclick="resolveMealLeave(false)">放弃修改</button>`+
+      `<button class="mlc-btn primary" onclick="resolveMealLeave(true)">保存并收起</button>`+
+    `</div></div>`;
+  box.className='show';
+}
+function hideMealLeaveConfirm(){ const b=document.getElementById('mealLeaveConfirm'); if(b) b.className=''; _mealConfirmMk=''; }
+function resolveMealLeave(save){
+  const mk=_mealConfirmMk; hideMealLeaveConfirm();
+  if(save) confirmMealEdit(mk); else cancelMealEdit(mk);
+}
+// 展开/收起某餐（fold↔open）——展开只读显示三行卡+微量+目标，不进编辑
+// 需求变更(2026-12-01)：编辑态点收起须先确认，不能静默带着未保存改动收起。
+function toggleMealOpen(mk){
+  const cur=mealView[mk]||'fold';
+  if(cur==='edit' && mealHasUnsaved(mk)){ showMealLeaveConfirm(mk); return; }
+  mealView[mk] = (cur==='open') ? 'fold' : 'open';
+  saveMealView(); recalc();
+}
+// 从展开态进入编辑（预填默认食材或沿用已保存编辑）
+function editMeal(mk){
+  if(!mealEdit[mk] || !mealEdit[mk].foods || !mealEdit[mk].foods.length){
+    mealEdit[mk]={foods:defaultMealFoods(mk), locks:{}, dirty:true};
+  }
+  mealView[mk]='edit';
+  saveMealEdit(); saveMealView();   // 必须先落盘：recalc→renderMeals 会重载
+  recalc();
+}
+// 取消编辑：丢弃本餐改动、恢复系统推荐、回到简要卡片
+function cancelMealEdit(mk){
+  mealEdit[mk]={foods:[], locks:{}, dirty:false};
+  mealView[mk]='fold';
+  saveMealEdit(); saveMealView(); recalc();
+}
+// 保存编辑：保留本餐内容、回到简要卡片（用户要的"保存后变回最初卡片"）
+// 若当前处于某存档，单餐保存后自动写回该存档，无需再点"保存三餐"。
+function confirmMealEdit(mk){
+  if(mealEdit[mk]){ mealEdit[mk].dirty=false; }
+  mealView[mk]='fold';
+  saveMealEdit(); saveMealView();
+  if(archCurName) syncArchEdits();   // 自动录入当前存档
+  recalc();
+}
+function refreshOneMeal(mk){
+  // 编辑态禁止刷新（刷新的是系统推荐搭配，与正在编辑的内容无关，易困惑）
+  if((mealView[mk]||'fold')==='edit'){ mealToast('请先保存或放弃当前编辑，再刷新本餐'); return; }
+  const prev=currentPick[mk]||{};
+  const m=mealSlots[mk];
+  currentPick[mk]={ staple:pickFresh(m.staple.pool,prev.staple), fixed:pickFresh(m.fixed.pool,prev.fixed) };
+  if(mk!=='bf'){ currentPick[mk].pn=pickFresh(m.prot.pool,prev.pn); currentPick[mk].fn=pickFresh(m.fat.pool,prev.fn); }
+  recalc();
+}
+function onMealGramEdit(mk,mi,input){
+  const want=parseFloat(input.value);
+  if(isNaN(want)||want<0){ input.value='0'; return; }
+  if(!mealEdit[mk] || !mealEdit[mk].foods || !mealEdit[mk].foods.length) mealEdit[mk]={foods:defaultMealFoods(mk),locks:{},dirty:true};
+  mealEdit[mk].locks[mi]=want; mealEdit[mk].dirty=true;
+  saveMealEdit();
+  recalc();
+}
+function onMealFoodsEdit(mk,input){
+  if(!mealEdit[mk]) mealEdit[mk]={foods:[],locks:{},dirty:true};
+  mealEdit[mk].foods=input.value.split(/[,，、\s\n]+/).filter(Boolean);
+  mealEdit[mk].locks={}; mealEdit[mk].dirty=true;
+  saveMealEdit();
+  recalc();
+}
+// 恢复本餐推荐克数：清空用户手动锁定的克数，保留食材名，让求解器重算（同自定义菜单 resetGramEdits）
+function resetMealGrams(mk){
+  if(!mealEdit[mk]) return;
+  mealEdit[mk].locks={}; mealEdit[mk].dirty=true;
+  mealView[mk]='edit';
+  saveMealEdit(); saveMealView();
+  mealToast('已恢复本餐推荐克数（食材保留）');
+  recalc();
+}
+
+// 展开态·系统推荐的三行卡（只读，直接用系统算出的食材+克数，不再求解）
+function renderSysCards(mk,T,items){
+  const tgt=mealTarget(T,mk);
+  const nf=v=>(v>0?R(v):'-');
+  const cell=(label,val)=>`<span class="nutri-cell"><span class="nl">${label}</span><span class="nv">${val}</span></span>`;
+  let html='',ac=0,ap=0,af=0,aFiber=0,aVc=0;
+  items.forEach(([f,gr,note])=>{
+    const fc=gr/100;
+    const c=f.carb*fc,p=f.p*fc,ff=f.f.f*fc,kcal=Math.round(c*4+p*4+ff*9);
+    ac+=c;ap+=p;af+=ff;aFiber+=(f.fiber||0)*fc;aVc+=(f.vc||0)*fc;
+    const noteTag=f.note?` <span class="fnote">${f.note}</span>`:'';
+    const gGrid=`<div class="nutri-grid g">`+cell('碳水g',R(c))+cell('蛋白g',R(p))+cell('脂肪g',R(ff))+cell('纤维g',nf((f.fiber||0)*fc))+`</div>`;
+    const mgGrid=`<div class="nutri-grid mg">`+cell('维Cmg',nf((f.vc||0)*fc))+cell('钙mg',nf((f.ca||0)*fc))+cell('铁mg',nf((f.fe||0)*fc))+cell('锌mg',nf((f.zn||0)*fc))+cell('镁mg',nf((f.mg||0)*fc))+cell('钾mg',nf((f.pot||0)*fc))+`</div>`;
+    html+=`<div class="food-item nutri-card"><div class="nutri-head"><span class="fn">${foodName(f)}${noteTag}${note?`<span class="nutri-cat">${note}</span>`:''}<span class="nutri-cat">${f.c} · ${kcal}kcal</span></span><span class="fg">${R(gr)} g</span></div>${gGrid}${mgGrid}</div>`;
+  });
+  const kcal=Math.round(ac*4+ap*4+af*9), tgtKcal=Math.round(tgt.carb*4+tgt.prot*4+tgt.fat*9);
+  html+=`<div class="meal-target">`+
+    `<span>目标：碳水 ${R(tgt.carb)}g · 蛋白 ${R(tgt.prot)}g · 脂肪 ${R(tgt.fat)}g · ${tgtKcal}kcal</span>`+
+    `<span class="meal-macro">热量 <b>${R(kcal)}</b>/${tgtKcal} ${mealDiffTag(kcal,tgtKcal)}`+
+    ` · 碳 <b>${R(ac)}</b> ${mealDiffTag(ac,tgt.carb)}`+
+    ` · 蛋 <b>${R(ap)}</b> ${mealDiffTag(ap,tgt.prot)}`+
+    ` · 脂 <b>${R(af)}</b> ${mealDiffTag(af,tgt.fat)}</span></div>`;
+  html+=`<div class="meal-save-bar"><button class="meal-btn primary" onclick="editMeal('${mk}')">✎ 编辑这餐</button></div>`;
+  return {html, tot:{carb:ac,prot:ap,fat:af,kcal,fiber:aFiber,vc:aVc}};
+}
+
+// 实际 vs 目标提示（红绿黄，口径同自定义菜单）
+function mealDiffTag(actual,target){
+  if(!target) return '';
+  const pct=Math.round((actual-target)/target*100);
+  const col=Math.abs(pct)<=10?'#0F6E56':(pct>0?'#c0392b':'#b8860b');
+  const sign=pct>0?'+':'';
+  return `<span style="color:${col};font-weight:600;">${sign}${pct}%</span>`;
+}
+// 渲染一餐的三行卡（复用 computeCustomMatched + 微量）。
+//   mode='open'：只读（纯文本克数）+ 目标提示 + 「编辑这餐」；mode='edit'：输入框 + 保存/取消。
+function renderMealCustom(mk,T,foods,locks,mode){
+  mode=mode||'open';
+  const m=mealSlots[mk];
+  const matched=[], unknown=[];
+  (foods||[]).forEach(n=>{ const f=matchFood(n); if(f) matched.push({name:foodName(f),f,grams:0,free:true}); else unknown.push(n); });
+  Object.keys(locks||{}).forEach(k=>{ const mi=+k; if(matched[mi]){ matched[mi].grams=locks[k]; matched[mi].free=false; matched[mi].locked=true; } });
+  if(!matched.length) return {html:`<div class="suggest">这一餐没识别到食材，请检查名称（可在下方参考表查标准名）。</div>`,tot:{carb:0,prot:0,fat:0,kcal:0,fiber:0,vc:0}};
+  const tgt=mealTarget(T,mk);
+  const res=computeCustomMatched(matched, tgt);
+  let plan=res.plan, ac=res.ac, ap=res.ap, af=res.af, aFiber=res.aFiber, aVc=res.aVc;
+  const hasLocks=Object.keys(locks||{}).length>0;
+  if(hasLocks && plan.some(p=>p.add)){
+    plan=plan.filter(p=>!p.add);
+    ac=plan.reduce((s,p)=>s+p.carb,0); ap=plan.reduce((s,p)=>s+p.prot,0); af=plan.reduce((s,p)=>s+p.fat,0);
+    aFiber=plan.reduce((s,p)=>s+(p.fiber||0),0); aVc=plan.reduce((s,p)=>s+(p.vc||0),0);
+  }
+  const nf=v=>(v>0?R(v):'-');
+  const cell=(label,val)=>`<span class="nutri-cell"><span class="nl">${label}</span><span class="nv">${val}</span></span>`;
+  let html='';
+  if(unknown.length) html+=`<div class="suggest">⚠ 未识别：${unknown.map(u=>u+'×').join('、')}（可忽略或改正）</div>`;
+  if(mode==='edit') html+=`<div class="meal-edit-box"><input type="text" value="${(foods||[]).join(', ')}" onchange="onMealFoodsEdit('${mk}',this)" aria-label="${m.title}食材名称"><div class="meal-edit-hint">用逗号分隔多个食材；改克数在本餐生效，不影响其他餐。</div></div>`;
+  if(mode==='brief'){
+    // 简要卡片：旧版信息（食物名+克数）+ 宏量，数据用用户保存后的实际值
+    plan.forEach(p=>{
+      const finalG=(p.free?(p.grams+p.addGrams):(p.grams-p.reduceGrams+p.addGrams));
+      const gShow=R(finalG);
+      html+=`<div class="food-item"><span class="fn">${p.name}${p.add?'（建议添加）':''}<br><span style="font-size:11px;color:var(--muted)">${p.f.c}</span></span><span class="fg">${gShow} g</span></div>`;
+    });
+    const kcalB=Math.round(ac*4+ap*4+af*9);
+    html+=`<div class="meal-macro"><span>热量 <b>${R(kcalB)}</b> kcal</span><span>碳水 <b>${R(ac)}</b>g</span><span>蛋白 <b>${R(ap)}</b>g</span><span>脂肪 <b>${R(af)}</b>g</span></div>`;
+    return {html, tot:{carb:ac,prot:ap,fat:af,kcal:kcalB,fiber:aFiber,vc:aVc}};
+  }
+  plan.forEach((p,i)=>{
+    const finalG=(p.free?(p.grams+p.addGrams):(p.grams-p.reduceGrams+p.addGrams));
+    const fc2=finalG/100;
+    const mC=p.f.carb*fc2,mP=p.f.p*fc2,mF=p.f.f*fc2;
+    const kcal=Math.round(mC*4+mP*4+mF*9);
+    const noteTag=p.f.note?` <span class="fnote">${p.f.note}</span>`:'';
+    let gCell;
+    if(!p.add){
+      const mi=matched.findIndex(x=>x.name===p.name);
+      gCell = mode==='edit'
+        ? `<span class="gram-box"><input class="gram-edit${p.locked?' locked':''}" type="number" min="0" max="2000" step="1" value="${R(finalG)}" data-mi="${mi}" onchange="onMealGramEdit('${mk}',this.dataset.mi,this)" aria-label="编辑${p.name}克数"><span class="gram-unit">g</span></span>`
+        : `<span class="fg">${R(finalG)} g</span>`;
+    }else{
+      gCell=`<span class="fg">建议 ${R(finalG)} g</span>`;
+    }
+    const gGrid=`<div class="nutri-grid g">`+cell('碳水g',R(mC))+cell('蛋白g',R(mP))+cell('脂肪g',R(mF))+cell('纤维g',nf((p.f.fiber||0)*fc2))+`</div>`;
+    const mgGrid=`<div class="nutri-grid mg">`+cell('维Cmg',nf((p.f.vc||0)*fc2))+cell('钙mg',nf((p.f.ca||0)*fc2))+cell('铁mg',nf((p.f.fe||0)*fc2))+cell('锌mg',nf((p.f.zn||0)*fc2))+cell('镁mg',nf((p.f.mg||0)*fc2))+cell('钾mg',nf((p.f.pot||0)*fc2))+`</div>`;
+    const badge=p.add?'<span class="badge-add">建议添加</span>':'';
+    html+=`<div class="food-item nutri-card"><div class="nutri-head"><span class="fn${p.add?' add':''}">${p.name}${noteTag}${badge}<span class="nutri-cat">${p.f.c} · ${kcal}kcal</span></span>${gCell}</div>${gGrid}${mgGrid}</div>`;
+  });
+  const kcal=Math.round(ac*4+ap*4+af*9);
+  const tgtKcal=Math.round(tgt.carb*4+tgt.prot*4+tgt.fat*9);
+  // 目标值提示（实际/目标 + 红绿黄偏差）
+  html+=`<div class="meal-target">`+
+    `<span>目标：碳水 ${R(tgt.carb)}g · 蛋白 ${R(tgt.prot)}g · 脂肪 ${R(tgt.fat)}g · ${tgtKcal}kcal</span>`+
+    `<span class="meal-macro">热量 <b>${R(kcal)}</b>/${tgtKcal} ${mealDiffTag(kcal,tgtKcal)}`+
+    ` · 碳 <b>${R(ac)}</b> ${mealDiffTag(ac,tgt.carb)}`+
+    ` · 蛋 <b>${R(ap)}</b> ${mealDiffTag(ap,tgt.prot)}`+
+    ` · 脂 <b>${R(af)}</b> ${mealDiffTag(af,tgt.fat)}</span></div>`;
+  if(mode==='edit') html+=`<div class="meal-reset-row"><button class="meal-btn" onclick="resetMealGrams('${mk}')" title="清空手动改的克数，让系统按推荐重算">↺ 恢复推荐克数</button></div>`+
+    `<div class="meal-save-bar"><button class="meal-btn primary" onclick="confirmMealEdit('${mk}')">保存</button><button class="meal-btn danger" onclick="cancelMealEdit('${mk}')">取消</button></div>`;
+  else html+=`<div class="meal-save-bar"><button class="meal-btn primary" onclick="editMeal('${mk}')">✎ 编辑这餐</button></div>`;
+  return {html, tot:{carb:ac,prot:ap,fat:af,kcal,fiber:aFiber,vc:aVc}};
 }
 
 function renderMeals(T){
   const box = document.getElementById('meals');
   box.innerHTML='';
+  mealEdit = loadMealEdit();
+  mealView = loadMealView();
   let dayCarb=0, dayProt=0, dayFat=0, dayKcal=0, dayFiber=0, dayVc=0;
 
   // 早餐：固定搭配（鸡蛋+牛奶+水果），主食按碳水定量；小体重时主食做下限保护(≥30g)
@@ -1074,22 +1379,51 @@ function renderMeals(T){
   const bfC = bfStaple.carb*gBfStaple/100 + egg.carb*gEgg/100 + milk.carb*gMilk/100 + bfFixed.carb*gFruit/100;
   const bfP = bfStaple.p*gBfStaple/100 + egg.p*gEgg/100 + milk.p*gMilk/100 + bfFixed.p*gFruit/100;
   const bfF = bfStaple.f*gBfStaple/100 + egg.f*gEgg/100 + milk.f*gMilk/100 + bfFixed.f*gFruit/100;
-  dayCarb+=bfC; dayProt+=bfP; dayFat+=bfF; dayKcal+=bfC*4+bfP*4+bfF*9;
 
-  let bfHtml = `<div class="meal ${bfm.cls}"><h4>${bfm.title}</h4><div class="pct">${bfm.pct}</div>`;
-  const bfItems = [
-    [bfStaple, gBfStaple, bfm.staple.note],
-    [egg, gEgg, bfm.egg.note],
-    [milk, gMilk, bfm.milk.note],
-    [bfFixed, gFruit, bfm.fixed.note]
-  ];
-  bfItems.forEach(([base,gr,note])=>{
-    const f=gr/100; const gShow=gr>=100?R(gr):(gr>=50?R(gr):gr.toFixed(0));
-    bfHtml += `<div class="food-item"><span class="fn">${foodName(base)}<br><span style="font-size:11px;color:var(--muted)">${note}</span></span><span class="fg">${gShow} g</span></div>`;
-  });
-  bfItems.forEach(([base,gr])=>{ dayFiber+=(base.fiber||0)*gr/100; dayVc+=(base.vc||0)*gr/100; });
-  bfHtml += `<div class="meal-macro"><span>热量 <b>${R(bfC*4+bfP*4+bfF*9)}</b> kcal</span>`+
-    `<span>碳水 <b>${R(bfC)}</b>g</span><span>蛋白 <b>${R(bfP)}</b>g</span><span>脂肪 <b>${R(bfF)}</b>g</span></div></div>`;
+  const mealHead=(mk,title,pct,view)=>
+    `<div class="meal-head"><div class="mh-left"><h4>${title}</h4><span class="pct" style="margin:0">${pct}</span>`+
+    (view==='edit'?`<span class="meal-dirty">编辑中</span>`:'')+`</div>`+
+    `<div class="meal-actions">`+
+    `<button class="meal-btn" onclick="toggleMealOpen('${mk}')">${view==='open'||view==='edit'?'▼ 收起':'▶ 展开'}</button>`+
+    `<button class="meal-btn" onclick="refreshOneMeal('${mk}')" title="只刷新这一餐">🔄 刷新本餐</button>`+
+    `</div></div>`;
+  // 汇总某餐渲染结果到全天合计
+  const addTot=t=>{ dayCarb+=t.carb; dayProt+=t.prot; dayFat+=t.fat; dayKcal+=t.kcal; dayFiber+=t.fiber; dayVc+=t.vc; };
+  // 一餐的视图态：fold 简要 / open 展开只读 / edit 编辑
+  const viewOf=mk=>mealView[mk]||'fold';
+  const hasEdit=mk=>!!(mealEdit[mk]&&mealEdit[mk].foods&&mealEdit[mk].foods.length);
+
+  // 早餐
+  const bfView=viewOf('bf');
+  let bfHtml=`<div class="meal ${bfm.cls}">`+mealHead('bf',bfm.title,bfm.pct,bfView);
+  if(hasEdit('bf') && bfView!=='fold'){
+    const cr=renderMealCustom('bf',T,mealEdit.bf.foods,mealEdit.bf.locks, bfView==='edit'?'edit':'open');
+    bfHtml+=cr.html; addTot(cr.tot);
+  }else if(hasEdit('bf')){
+    // 已保存编辑、处于收起态 → 简要卡片但用保存后的数据
+    const cr=renderMealCustom('bf',T,mealEdit.bf.foods,mealEdit.bf.locks,'brief');
+    bfHtml+=cr.html; addTot(cr.tot);
+  }else{
+    const bfItems = [
+      [bfStaple, gBfStaple, bfm.staple.note],
+      [egg, gEgg, bfm.egg.note],
+      [milk, gMilk, bfm.milk.note],
+      [bfFixed, gFruit, bfm.fixed.note]
+    ];
+    if(bfView==='open'){
+      const cr=renderSysCards('bf',T,bfItems); bfHtml+=cr.html; addTot(cr.tot);
+    }else{
+      dayCarb+=bfC; dayProt+=bfP; dayFat+=bfF; dayKcal+=bfC*4+bfP*4+bfF*9;
+      bfItems.forEach(([base,gr,note])=>{
+        const f=gr/100; const gShow=gr>=100?R(gr):(gr>=50?R(gr):gr.toFixed(0));
+        bfHtml += `<div class="food-item"><span class="fn">${foodName(base)}<br><span style="font-size:11px;color:var(--muted)">${note}</span></span><span class="fg">${gShow} g</span></div>`;
+      });
+      bfItems.forEach(([base,gr])=>{ dayFiber+=(base.fiber||0)*gr/100; dayVc+=(base.vc||0)*gr/100; });
+      bfHtml += `<div class="meal-macro"><span>热量 <b>${R(bfC*4+bfP*4+bfF*9)}</b> kcal</span>`+
+        `<span>碳水 <b>${R(bfC)}</b>g</span><span>蛋白 <b>${R(bfP)}</b>g</span><span>脂肪 <b>${R(bfF)}</b>g</span></div>`;
+    }
+  }
+  bfHtml+=`</div>`;
   box.insertAdjacentHTML('beforeend', bfHtml);
 
   // 午晚餐：碳水/蛋白/脂肪全部补足早餐后的剩余，按 0.40:0.35 分摊
@@ -1100,30 +1434,46 @@ function renderMeals(T){
 
   ["ln","dn"].forEach(mk=>{
     const m=mealSlots[mk], pick=currentPick[mk];
-    const staple0=byName[pick.staple], fixed=byName[pick.fixed];
-    const r=pickCombo(staple0, pick.fixed, m.prot.pool, m.fat.pool, m.staple.pool, T, mk==="ln"?lnTC:dnTC, mk==="ln"?lnTP:dnTP, mk==="ln"?lnTF:dnTF, m.fixed.grams);
-    const staple=byName[r.stapleName], prot=byName[r.pn], fat=byName[r.fn];
-    const ff=m.fixed.grams/100;
-    const mc=staple.carb*r.gStaple/100+prot.carb*r.gProt/100+fat.carb*r.gFat/100+fixed.carb*ff;
-    const mp=staple.p*r.gStaple/100+prot.p*r.gProt/100+fat.p*r.gFat/100+fixed.p*ff;
-    const mf=staple.f*r.gStaple/100+prot.f*r.gProt/100+fat.f*r.gFat/100+fixed.f*ff;
-    dayCarb+=mc; dayProt+=mp; dayFat+=mf; dayKcal+=mc*4+mp*4+mf*9;
-    dayFiber+=staple.fiber*r.gStaple/100+prot.fiber*r.gProt/100+fat.fiber*r.gFat/100+fixed.fiber*ff;
-    dayVc+=(staple.vc||0)*r.gStaple/100+(prot.vc||0)*r.gProt/100+(fat.vc||0)*r.gFat/100+(fixed.vc||0)*ff;
-    const mkcal=mc*4+mp*4+mf*9;
-    const items=[
-      [staple, r.gStaple, m.staple.note],
-      [prot, r.gProt, m.prot.note],
-      [fat, r.gFat, m.fat.note],
-      [fixed, m.fixed.grams, m.fixed.note]
-    ];
-    let html=`<div class="meal ${m.cls}"><h4>${m.title}</h4><div class="pct">${m.pct}</div>`;
-    items.forEach(([base,gr,note])=>{
-      const f=gr/100; const gShow=gr>=100?R(gr):(gr>=50?R(gr):gr.toFixed(0));
-      html+=`<div class="food-item"><span class="fn">${foodName(base)}<br><span style="font-size:11px;color:var(--muted)">${note}</span></span><span class="fg">${gShow} g</span></div>`;
-    });
-    html+=`<div class="meal-macro"><span>热量 <b>${R(mkcal)}</b> kcal</span>`+
-      `<span>碳水 <b>${R(mc)}</b>g</span><span>蛋白 <b>${R(mp)}</b>g</span><span>脂肪 <b>${R(mf)}</b>g</span></div></div>`;
+    const view=viewOf(mk);
+    let html=`<div class="meal ${m.cls}">`+mealHead(mk,m.title,m.pct,view);
+    if(hasEdit(mk) && view!=='fold'){
+      const cr=renderMealCustom(mk,T,mealEdit[mk].foods,mealEdit[mk].locks, view==='edit'?'edit':'open');
+      html+=cr.html; addTot(cr.tot);
+    }else if(hasEdit(mk)){
+      const cr=renderMealCustom(mk,T,mealEdit[mk].foods,mealEdit[mk].locks,'brief');
+      html+=cr.html; addTot(cr.tot);
+    }else{
+      const staple0=byName[pick.staple], fixed=byName[pick.fixed];
+      const r=pickCombo(staple0, pick.fixed, m.prot.pool, m.fat.pool, m.staple.pool, T, mk==="ln"?lnTC:dnTC, mk==="ln"?lnTP:dnTP, mk==="ln"?lnTF:dnTF, m.fixed.grams, {pn:pick.pn,fn:pick.fn});
+      // 把求解结果(含兜底换掉的搭配)写回 currentPick，保证后续 recalc 稳定不漂移
+      if(r.pn && r.fn && (pick.pn!==r.pn || pick.fn!==r.fn)){ pick.pn=r.pn; pick.fn=r.fn; }
+      const staple=byName[r.stapleName], prot=byName[r.pn], fat=byName[r.fn];
+      const ff=m.fixed.grams/100;
+      const mc=staple.carb*r.gStaple/100+prot.carb*r.gProt/100+fat.carb*r.gFat/100+fixed.carb*ff;
+      const mp=staple.p*r.gStaple/100+prot.p*r.gProt/100+fat.p*r.gFat/100+fixed.p*ff;
+      const mf=staple.f*r.gStaple/100+prot.f*r.gProt/100+fat.f*r.gFat/100+fixed.f*ff;
+      const mkcal=mc*4+mp*4+mf*9;
+      const items=[
+        [staple, r.gStaple, m.staple.note],
+        [prot, r.gProt, m.prot.note],
+        [fat, r.gFat, m.fat.note],
+        [fixed, m.fixed.grams, m.fixed.note]
+      ];
+      if(view==='open'){
+        const cr=renderSysCards(mk,T,items); html+=cr.html; addTot(cr.tot);
+      }else{
+        dayCarb+=mc; dayProt+=mp; dayFat+=mf; dayKcal+=mkcal;
+        dayFiber+=staple.fiber*r.gStaple/100+prot.fiber*r.gProt/100+fat.fiber*r.gFat/100+fixed.fiber*ff;
+        dayVc+=(staple.vc||0)*r.gStaple/100+(prot.vc||0)*r.gProt/100+(fat.vc||0)*r.gFat/100+(fixed.vc||0)*ff;
+        items.forEach(([base,gr,note])=>{
+          const f=gr/100; const gShow=gr>=100?R(gr):(gr>=50?R(gr):gr.toFixed(0));
+          html+=`<div class="food-item"><span class="fn">${foodName(base)}<br><span style="font-size:11px;color:var(--muted)">${note}</span></span><span class="fg">${gShow} g</span></div>`;
+        });
+        html+=`<div class="meal-macro"><span>热量 <b>${R(mkcal)}</b> kcal</span>`+
+          `<span>碳水 <b>${R(mc)}</b>g</span><span>蛋白 <b>${R(mp)}</b>g</span><span>脂肪 <b>${R(mf)}</b>g</span></div>`;
+      }
+    }
+    html+=`</div>`;
     box.insertAdjacentHTML('beforeend', html);
   });
 
@@ -1139,6 +1489,84 @@ function renderMeals(T){
       `<span>膳食纤维 <b>${R(dayFiber)}</b> / 25–30g</span>`+
       `<span>维C <b>${R(dayVc)}</b> / 100mg</span>`;
   }
+  renderDayArch();
+  return dayKcal;   // 供 TDEE 缺口用实际摄入
+}
+
+/* ---------- 三餐存档 ---------- */
+let archCurName='';   // 当前载入的存档名（空=未存档的系统推荐）
+// 把当前三餐编辑写回当前存档（单餐保存自动调用）
+function syncArchEdits(){
+  if(!archCurName) return;
+  const arch=loadMealArch();
+  const idx=arch.findIndex(a=>a.name===archCurName);
+  if(idx>=0){ arch[idx].edits=JSON.parse(JSON.stringify(mealEdit||{})); saveMealArch(arch); }
+}
+function renderDayArch(){
+  const box=document.getElementById('dayArch'); if(!box) return;
+  const arch=loadMealArch();
+  const esc=s=>String(s).replace(/'/g,'\\\'');
+  // 修复(2026-12-07)：recalc 会反复调用本函数重建 innerHTML，
+  //   若用户正在存档名输入框里打字，整块替换会把输入抹掉（看起来像"无法输入"）。
+  //   这里保留原值 + 光标位置 + 焦点，重建后原样恢复。
+  const oldInp=document.getElementById('archNameInp');
+  const keepName=oldInp?oldInp.value:'';
+  const wasFocused=!!oldInp&&document.activeElement===oldInp;
+  let selStart=0,selEnd=0;
+  if(oldInp){ try{ selStart=oldInp.selectionStart||0; selEnd=oldInp.selectionEnd||0; }catch(e){} }
+  const escAttr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/'/g,'&#39;');
+  let h=`<div class="arch-top">`+
+    `<span class="arch-status${archCurName?' saved':''}"><span class="dot"></span>`+
+    (archCurName?`当前存档：<span class="nm">${archCurName}</span>`:`未存档 · 当前为系统推荐`)+
+    `</span>`+
+    (archCurName?`<button class="arch-exit" onclick="exitDayArch()">退出存档</button>`:'')+
+    `</div>`;
+  h+=`<div class="arch-save-row">`+
+    `<input type="text" id="archNameInp" value="${escAttr(keepName)}" placeholder="${archCurName?'输入新名字另存为…':'给这套三餐起个名字…'}" maxlength="20">`+
+    `<button class="arch-save-btn" onclick="saveDayArch()">${archCurName?'另存为新档':'保存三餐'}</button></div>`;
+  h+=`<div class="arch-list"><span class="arch-list-label">我的存档：</span>`;
+  if(!arch.length){ h+=`<span class="arch-empty">还没有存档，起个名字保存第一套吧</span>`; }
+  arch.forEach(a=>{
+    h+=`<span class="arch-chip${archCurName===a.name?' active':''}"><span class="nm" onclick="loadDayArch('${esc(a.name)}')">${a.name}</span>`+
+       `<button class="x" onclick="delDayArch('${esc(a.name)}')" title="删除存档">×</button></span>`;
+  });
+  h+=`</div>`;
+  box.innerHTML=h;
+  const newInp=document.getElementById('archNameInp');
+  if(newInp&&wasFocused){ try{ newInp.focus(); newInp.setSelectionRange(selStart,selEnd); }catch(e){} }
+}
+function saveDayArch(){
+  const inp=document.getElementById('archNameInp'); const name=(inp&&inp.value.trim())||archCurName||'未命名三餐';
+  const arch=loadMealArch();
+  const edits=JSON.parse(JSON.stringify(mealEdit||{}));
+  const idx=arch.findIndex(a=>a.name===name);
+  if(idx>=0) arch[idx]={name,edits}; else arch.push({name,edits});
+  // 保存后清空输入框，避免下次 renderDayArch 又把旧名字带回来
+  if(inp) inp.value='';
+  saveMealArch(arch); archCurName=name; renderDayArch();
+}
+// 切换存档/退出前的统一处理：丢弃所有未保存编辑（dirty），给出提示
+function discardUnsavedOnLeave(){
+  const dirty=Object.keys(mealEdit||{}).filter(k=>mealEdit[k]&&mealEdit[k].dirty);
+  if(!dirty.length) return false;
+  Object.keys(mealEdit).forEach(k=>{ if(mealEdit[k]&&mealEdit[k].dirty){ mealEdit[k]={foods:[],locks:{},dirty:false}; mealView[k]='fold'; } });
+  saveMealEdit(); saveMealView();
+  mealToast('未保存的修改已丢弃');
+  return true;
+}
+function loadDayArch(name){
+  const arch=loadMealArch(); const a=arch.find(x=>x.name===name); if(!a) return;
+  discardUnsavedOnLeave();
+  archCurName=name; mealEdit=JSON.parse(JSON.stringify(a.edits||{})); saveMealEdit();
+  recalc();
+}
+function delDayArch(name){
+  const arch=loadMealArch().filter(x=>x.name!==name); saveMealArch(arch);
+  if(archCurName===name) exitDayArch(); else renderDayArch();
+}
+function exitDayArch(){
+  discardUnsavedOnLeave();
+  archCurName=''; mealEdit={}; saveMealEdit(); recalc();
 }
 
 /* ---------- 通用区块折叠 ---------- */
@@ -1213,11 +1641,66 @@ function clearCustomHist(){
   const h=loadHist(); h[curCustomMeal]=[]; saveHist(h); saveCurrentState(); renderCustomHist();
 }
 
-/* 模糊匹配食材名：先去空格，包含关系即命中 */
+/* ---------- 用户自定义食材（2026-12-02）----------
+   只存本地，不写进源码 foods 常量 → 自动推荐池(SUGGEST_ORDER/mealSlots)永不推荐它们，
+   只在用户手动编辑食材名参与配平时被 matchFood 识别。字段与库食物对齐(12字段)，
+   热量按 Atwater 由三大宏量算，类别固定"自定义"，微量填0。 */
+const CUSTOM_FOOD_KEY='customFoodDefs_v1';
+function loadCustomFoods(){
+  try{ const a=JSON.parse(localStorage.getItem(CUSTOM_FOOD_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+}
+function saveCustomFoods(a){ try{ localStorage.setItem(CUSTOM_FOOD_KEY,JSON.stringify(a)); }catch(e){} }
+function addCustomFood(){
+  const g=id=>document.getElementById(id);
+  const name=(g('cfName')&&g('cfName').value||'').trim();
+  // 三大宏量必填：区分"没填"(空)与"填了0"(合法，如纯蛋白粉脂肪/碳水为0)
+  const pRaw=(g('cfP')&&g('cfP').value||'').trim(), fRaw=(g('cfF')&&g('cfF').value||'').trim(), cRaw=(g('cfC')&&g('cfC').value||'').trim();
+  if(!name){ mealToast('请填写食材名称'); return; }
+  if(pRaw===''||fRaw===''||cRaw===''||isNaN(parseFloat(pRaw))||isNaN(parseFloat(fRaw))||isNaN(parseFloat(cRaw))){
+    mealToast('蛋白质、脂肪、碳水为必填（没有就填 0）'); return;
+  }
+  const p=parseFloat(pRaw), f=parseFloat(fRaw), c=parseFloat(cRaw);
+  if(p<0||f<0||c<0){ mealToast('营养数值不能为负'); return; }
+  const kRaw=(g('cfK')&&g('cfK').value||'').trim(), fibRaw=(g('cfFib')&&g('cfFib').value||'').trim();
+  const kFill=kRaw===''?null:parseFloat(kRaw), fibFill=fibRaw===''?0:parseFloat(fibRaw);
+  if(byName[name]){ mealToast('库里已有同名食材，请换个名字'); return; }
+  const list=loadCustomFoods();
+  if(list.some(x=>x.n===name)){ mealToast('已存在同名自定义食材'); return; }
+  // 能量：填了用填的(包装值更准)，留空退回 Atwater 4/4/9
+  const kcal = (kFill!==null && isFinite(kFill) && kFill>=0) ? Math.round(kFill) : Math.round(c*4+p*4+f*9);
+  list.push({ n:name, c:'自定义', k:kcal, carb:c, p:p, f:f, fiber:(isFinite(fibFill)&&fibFill>0?fibFill:0), vc:0, ca:0, fe:0, zn:0, mg:0, pot:0 });
+  saveCustomFoods(list);
+  ['cfName','cfK','cfP','cfF','cfC','cfFib'].forEach(id=>{ if(g(id)) g(id).value=''; });
+  renderCustomFoodList(); mealToast('已添加「'+name+'」');
+}
+function delCustomFood(name){
+  saveCustomFoods(loadCustomFoods().filter(x=>x.n!==name));
+  renderCustomFoodList(); mealToast('已删除「'+name+'」');
+}
+function renderCustomFoodList(){
+  const box=document.getElementById('cfoodTableWrap'); if(!box) return;
+  const list=loadCustomFoods();
+  if(!list.length){ box.innerHTML='<div class="cfood-empty">还没有自定义食材，用上方表单添加第一样。</div>'; return; }
+  const rows=list.map(x=>`<tr><td class="cf-name">${x.n}</td><td>${x.k}</td><td>${x.p}</td><td>${x.f}</td><td>${x.carb}</td><td>${x.fiber||'-'}</td>`+
+    `<td><button class="cf-del" onclick="delCustomFood('${String(x.n).replace(/'/g,'\\\'')}')" title="删除这个食材">×</button></td></tr>`).join('');
+  box.innerHTML=`<table class="cfood-table"><thead><tr><th>食材名称</th><th>能量kcal</th><th>蛋白g</th><th>脂肪g</th><th>碳水g</th><th>纤维g</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`+
+    `<div class="cfood-empty" style="margin-top:6px;">共 ${list.length} 样 · 每100g数据 · 只读（要改就删除后重新添加）</div>`;
+}
+function matchCustomFood(raw){
+  const list=loadCustomFoods();
+  const q=String(raw||'').trim(); if(!q) return null;
+  const hit=list.find(x=>x.n===q || x.n.replace(/\s/g,'')===q.replace(/\s/g,''));
+  if(hit) return hit;
+  return list.find(x=>x.n.includes(q)) || list.find(x=>q.includes(x.n)) || null;
+}
+
+/* 模糊匹配食材名：先去空格，包含关系即命中。
+   顺序：库精确 → 自定义精确 → 库包含 → 自定义包含（自定义不污染库，仅作补充识别） */
 function matchFood(raw){
   const q = raw.trim();
   if(!q) return null;
   if(byName[q]) return byName[q];
+  const cf1=matchCustomFood(q); if(cf1 && cf1.n===q) return cf1;  // 自定义精确优先于库包含匹配
   // 去掉括号/别称再试
   const keys = Object.keys(byName);
   for(const k of keys){ if(k===q || k.replace(/\s/g,'')===q.replace(/\s/g,'')) return byName[k]; }
@@ -1226,7 +1709,7 @@ function matchFood(raw){
   for(const k of keys){ if(k.includes(q)) return byName[k]; }
   //   第二轮：输入包含库名 → 兼容"苹果派"→"苹果"这类模糊输入
   for(const k of keys){ if(q.includes(k)) return byName[k]; }
-  return null;
+  return matchCustomFood(q);  // 兜底：自定义包含匹配
 }
 
 /* 判断食物的主角色：碳水/蛋白/脂肪中每100g含量最高者 */
@@ -1873,6 +2356,7 @@ restoreCurrentState();   // 冷启动恢复当前档案的体重/性别/档位/�
 renderActivity();
 buildPicks();
 recalc();
+renderCustomFoodList();
 renderCustomHist();
 
 /* ===================== 版本更新检测（独立模块，不触碰任何既有逻辑） =====================
@@ -1881,7 +2365,7 @@ renderCustomHist();
    （no-store + 随机参数，绕开 iOS PWA 缓存），解析出线上版本号，与本地不一致即提示。
    file:// 本地预览 / 离线 / 请求失败 / 无 DOM 环境（自检 mock）一律静默降级。 */
 (function(){
-  var APP_VER='20261124-1931';
+  var APP_VER='20261207-1906';
   var SKIP_KEY='mealAppSkipVer_v1';
   var last=0, busy=false, remoteVer='';
   try{

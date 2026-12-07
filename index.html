@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- 版本号：每次部署必须 +1（与文末 APP_VER 常量保持一致），供旧页面检测更新用 -->
-<meta name="app-ver" content="20261207-1906">
+<meta name="app-ver" content="20261207-1935">
 <title>谭成义减脂规划期</title>
 <!-- ===== PWA / iOS 主屏幕安装 ===== -->
 <meta name="theme-color" content="#87CEEB">
@@ -116,6 +116,8 @@
   /* meal plan */
   .meals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
   .meal{border-radius:12px;padding:16px;border:1px solid var(--line);}
+  /* 需求变更(2026-12-07)：点卡片本体=展开/收起当前餐；编辑态不hand（无 pointer 手型） */
+  .meal.meal-clickable{cursor:pointer;}
   .meal.bf{background:var(--bf);} .meal.ln{background:var(--ln);} .meal.dn{background:var(--dn);}
   .meal h4{margin:0 0 2px;font-size:14px;font-weight:600;}
   .meal .pct{font-size:12px;color:var(--muted);margin-bottom:12px;}
@@ -1193,6 +1195,15 @@ function resolveMealLeave(save){
   const mk=_mealConfirmMk; hideMealLeaveConfirm();
   if(save) confirmMealEdit(mk); else cancelMealEdit(mk);
 }
+/* 需求变更(2026-12-07)：展开入口从「展开」按钮改到「点当前餐卡片本体」。
+   点卡片 = fold↔open；编辑态点卡片不响应(避免误碰未保存确认框)；
+   卡片内按钮/输入框的点击不冒泡触发本函数。 */
+function onMealCardClick(mk,ev){
+  if((mealView[mk]||'fold')==='edit') return;
+  const t=ev&&ev.target;
+  if(t && t.closest && t.closest('button,input,textarea,select,label,a')) return;
+  toggleMealOpen(mk);
+}
 // 展开/收起某餐（fold↔open）——展开只读显示三行卡+微量+目标，不进编辑
 // 需求变更(2026-12-01)：编辑态点收起须先确认，不能静默带着未保存改动收起。
 function toggleMealOpen(mk){
@@ -1384,7 +1395,9 @@ function renderMeals(T){
     `<div class="meal-head"><div class="mh-left"><h4>${title}</h4><span class="pct" style="margin:0">${pct}</span>`+
     (view==='edit'?`<span class="meal-dirty">编辑中</span>`:'')+`</div>`+
     `<div class="meal-actions">`+
-    `<button class="meal-btn" onclick="toggleMealOpen('${mk}')">${view==='open'||view==='edit'?'▼ 收起':'▶ 展开'}</button>`+
+    // 需求变更(2026-12-07)：折叠态「展开」改成「编辑」→ 点了直接进编辑态；
+    //   「收起」按钮整块取消，展开/折叠改由点卡片本体；编辑态靠底部「保存/取消」退出。
+    (view==='fold'?`<button class="meal-btn" onclick="editMeal('${mk}')">✎ 编辑</button>`:'')+
     `<button class="meal-btn" onclick="refreshOneMeal('${mk}')" title="只刷新这一餐">🔄 刷新本餐</button>`+
     `</div></div>`;
   // 汇总某餐渲染结果到全天合计
@@ -1395,7 +1408,7 @@ function renderMeals(T){
 
   // 早餐
   const bfView=viewOf('bf');
-  let bfHtml=`<div class="meal ${bfm.cls}">`+mealHead('bf',bfm.title,bfm.pct,bfView);
+  let bfHtml=`<div class="meal ${bfm.cls}${bfView==='edit'?'':' meal-clickable'}" onclick="onMealCardClick('bf',event)">`+mealHead('bf',bfm.title,bfm.pct,bfView);
   if(hasEdit('bf') && bfView!=='fold'){
     const cr=renderMealCustom('bf',T,mealEdit.bf.foods,mealEdit.bf.locks, bfView==='edit'?'edit':'open');
     bfHtml+=cr.html; addTot(cr.tot);
@@ -1435,7 +1448,7 @@ function renderMeals(T){
   ["ln","dn"].forEach(mk=>{
     const m=mealSlots[mk], pick=currentPick[mk];
     const view=viewOf(mk);
-    let html=`<div class="meal ${m.cls}">`+mealHead(mk,m.title,m.pct,view);
+    let html=`<div class="meal ${m.cls}${view==='edit'?'':' meal-clickable'}" onclick="onMealCardClick('${mk}',event)">`+mealHead(mk,m.title,m.pct,view);
     if(hasEdit(mk) && view!=='fold'){
       const cr=renderMealCustom(mk,T,mealEdit[mk].foods,mealEdit[mk].locks, view==='edit'?'edit':'open');
       html+=cr.html; addTot(cr.tot);
@@ -2365,7 +2378,7 @@ renderCustomHist();
    （no-store + 随机参数，绕开 iOS PWA 缓存），解析出线上版本号，与本地不一致即提示。
    file:// 本地预览 / 离线 / 请求失败 / 无 DOM 环境（自检 mock）一律静默降级。 */
 (function(){
-  var APP_VER='20261207-1906';
+  var APP_VER='20261207-1935';
   var SKIP_KEY='mealAppSkipVer_v1';
   var last=0, busy=false, remoteVer='';
   try{
